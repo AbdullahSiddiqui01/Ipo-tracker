@@ -1,0 +1,529 @@
+/* src/pages/IPOListPage.css */
+
+/* Define the primary text color as blue globally */
+:root {
+    --text-color-blue: #0047AB; /* Primary blue color */
+    --text-color-light: #777; /* Standard light text color */
+    --border-color: #eee; /* Standard border color */
+    --header-bg: #f7f7f7; /* Standard header background color */
+}
+
+/* Global Reset for Box Model: CRITICAL to prevent horizontal scrollbars from padding/borders */
+* {
+    box-sizing: border-box;
+}
+
+/* --- INTERACTIVITY FIX: ENSURE POINTERS & HOVERS WORK --- */
+
+/* Re-apply pointer/cursor for all interactive elements */
+.back-button, .custom-button, .home-nav-placeholder a {
+    cursor: pointer !important;
+}
+
+/* Re-apply hover for primary button */
+.custom-button.apply-now:hover {
+    background-color: #003380 !important; /* Re-enable hover effect */
+}
+
+/* Re-apply hover for secondary button */
+.custom-button.secondary-icon:hover {
+    background-color: var(--header-bg) !important; /* Re-enable hover effect */
+}
+
+/* Re-apply underline on navigation hover */
+.home-nav-placeholder a:hover {
+    text-decoration: underline !important;
+}
+
+/* --- END INTERACTIVITY FIX --- */
+
+
+.ipo-list-page h1 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.ipo-table-container {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* DEFAULT (DESKTOP) TABLE STYLES */
+.ipo-list-header,
+.ipo-list-item {
+    display: flex;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    align-items: center;
+}
+
+.ipo-list-header {
+    background-color: var(--header-bg);
+    font-weight: 600;
+    color: var(--text-color-light); /* Kept subtle */
+    border-bottom: 2px solid var(--border-color);
+}
+
+.col {
+    flex: 1; /* Distribute space equally */
+    min-width: 100px;
+}
+.header-company, .company-info { flex: 2; } /* Make the company column wider */
+
+.header-invest, .min-invest { text-align: right; }
+/* END DEFAULT (DESKTOP) TABLE STYLES */
+
+
+.details-container {
+    padding: 20px;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    /* Apply blue color to headers */
+    color: var(--text-color-blue); 
+    margin-bottom: 20px;
+}
+
+/* --- 1. Home Navigation --- */
+.home-nav-placeholder {
+    margin-bottom: 30px;
+    color: var(--text-color-light);
+    font-size: 0.9rem;
+}
+.home-nav-placeholder a {
+    /* Apply blue color to navigation links */
+    color: var(--text-color-blue);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* --- 2. Company Header and Actions --- */
+.company-header-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: var(--header-bg); /* Light background */
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.company-info-group {
+    display: flex;
+    align-items: center;
+}
+
+.back-button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-right: 15px;
+    /* Apply blue color to back button icon */
+    color: var(--text-color-blue);
+}
+
+.logo-details {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    margin-right: 15px;
+}
+
+.name-and-subtitle h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    /* Apply blue color to company name */
+    color: var(--text-color-blue);
+}
+
+.name-and-subtitle p {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+    margin: 0;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* Styling for the Apply Now Button (Primary Action) - Stays Blue */
+.custom-button.apply-now {
+    background-color: #0047AB; /* Dark blue */
+    color: white;
+    padding: 12px 25px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+.custom-button.apply-now:hover {
+    background-color: #003380;
+}
+
+/* Styling for the Download Button (Secondary/Icon) - Reverted to White/Border */
+.custom-button.secondary-icon {
+    background-color: white;
+    border: 1px solid var(--border-color); 
+    color: var(--text-color-blue);
+    
+    padding: 10px;
+    height: 45px;
+    width: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+}
+.custom-button.secondary-icon:hover {
+    background-color: var(--header-bg); 
+}
+
+
+/* --- 3. IPO Details Card --- */
+.details-card-section {
+    margin-bottom: 30px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.detail-item {
+    padding: 10px;
+    border-left: 1px solid #f0f0f0;
+}
+.details-grid .detail-item:first-child,
+.details-grid .detail-item:nth-child(5) {
+    border-left: none; /* Remove left border for first items in each row */
+}
+
+.detail-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    /* Apply blue color to detail values */
+    color: var(--text-color-blue);
+    margin-bottom: 4px;
+}
+
+.detail-label {
+    font-size: 0.8rem;
+    color: var(--text-color-light);
+}
+
+.gains-value {
+    color: #28a745; /* Green for positive gains - keeping this green */
+    font-weight: 700;
+}
+
+/* --- 4. IPO Timeline --- */
+.timeline-section {
+    margin-bottom: 30px;
+}
+
+.timeline-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 0;
+}
+
+.timeline-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 15%; /* Ensures even spacing for 6 steps */
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.timeline-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: white;
+    border: 3px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color-light);
+}
+
+.timeline-step.done .timeline-icon {
+    border-color: #28a745; /* Green border for completed steps */
+    color: #28a745;
+}
+
+.timeline-line {
+    position: relative;
+    top: 30px;
+    height: 3px;
+    background-color: var(--border-color);
+    flex-grow: 1;
+    margin: 0 -20px; /* Overlap with steps */
+    z-index: 5;
+}
+.timeline-line.done {
+    background-color: #28a745; /* Green line for completed segments */
+}
+
+.step-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.1;
+    /* Apply blue color to step labels */
+    color: var(--text-color-blue);
+}
+
+.step-date {
+    font-size: 0.75rem;
+    color: var(--text-color-light);
+    margin-top: 5px;
+}
+
+/* --- 5. About Company Section --- */
+.about-section {
+    padding: 20px;
+    background-color: white;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+.about-content p {
+    line-height: 1.6;
+    /* Apply blue color to body text */
+    color: var(--text-color-blue);
+}
+
+/*
+    CLEANED AND CONSOLIDATED RESPONSIVE ADJUSTMENTS (Mobile)
+*/
+@media (max-width: 768px) {
+    /* Define a local mobile text blue variable */
+    :root {
+        --mobile-text-blue: var(--text-color-blue); 
+    }
+
+    /* 🚨 IPO List Table Responsiveness: Converts table rows to vertical cards 🚨 */
+    .ipo-table-container {
+        border: none !important; 
+        overflow: visible !important; 
+    }
+    
+    .ipo-list-header {
+        display: none !important; 
+    }
+    
+    .ipo-list-item {
+        /* CRITICAL: Layout transformation */
+        flex-direction: column !important; 
+        align-items: flex-start !important;
+        padding: 15px !important;
+        margin-bottom: 15px !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 8px !important;
+        background-color: white !important;
+        border-bottom: none !important; 
+    }
+    
+    .col {
+        /* CRITICAL: Width reset */
+        width: 100% !important; 
+        flex: none !important; 
+        min-width: unset !important;
+        text-align: left !important; 
+        padding: 5px 0 !important;
+        font-size: 1rem !important;
+        /* FIX: Ensure content text color is blue (or inherited if not specified) */
+        color: var(--mobile-text-blue) !important;
+    }
+
+    /* Make the IPO List column content look like a label/value pair */
+    .col::before {
+        content: attr(data-label) ": "; 
+        font-weight: 400;
+        color: var(--text-color-light); /* Label color stays light grey */
+        margin-right: 5px;
+        display: inline-block;
+        min-width: 100px; 
+    }
+    
+    /* Special handling for the Company Name section */
+    .company-info {
+        font-weight: 600 !important;
+        color: var(--mobile-text-blue) !important; 
+        font-size: 1.1rem !important;
+        padding-top: 0 !important;
+        padding-bottom: 10px !important;
+        border-bottom: 1px dotted var(--border-color) !important;
+        margin-bottom: 10px !important;
+    }
+    .company-info::before {
+        content: none !important; 
+    }
+    /* 🚨 END IPO List Table Responsiveness 🚨 */
+
+
+    /* 2. Company Header and Actions */
+    .company-header-card {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 15px !important;
+    }
+    .action-buttons {
+        margin-top: 15px !important;
+        width: 100% !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+    }
+    .custom-button.apply-now {
+        flex-grow: 1 !important;
+        padding: 10px 15px !important;
+    }
+    
+    /* MOBILE CORRECTION: Secondary button (download icon) styles */
+    .custom-button.secondary-icon {
+        flex-shrink: 0 !important;
+        height: 40px !important;
+        width: 40px !important;
+        padding: 8px !important;
+        /* FIX: Revert color back to desktop definition (no !important on color) */
+        background-color: white; 
+        color: var(--mobile-text-blue); 
+        border: 1px solid var(--border-color); 
+    }
+
+    /* FIX: Ensure blue color for back button is preserved */
+    .back-button {
+        color: var(--mobile-text-blue) !important;
+    }
+
+    /* 3. IPO Details Card - Grid and Text Color */
+    .details-container {
+        padding: 10px !important;
+    }
+    .details-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0 !important;
+        padding: 0 10px !important;
+        border: none !important;
+        background-color: transparent !important;
+    }
+    .detail-item {
+        padding: 15px 10px !important;
+        border: none !important;
+        margin: 0 !important;
+        background-color: white !important;
+    }
+    
+    /* Remove conflicting borders */
+    .details-grid .detail-item:nth-child(odd) {
+        border-left: none !important;
+    }
+    
+    /* FIX: Ensure blue color for detail values is preserved */
+    .detail-value {
+        color: var(--mobile-text-blue) !important;
+    }
+    .details-container h3 {
+        color: var(--mobile-text-blue) !important; 
+    }
+
+    /* 4. IPO Timeline - Vertical Layout and Text Color */
+    .timeline-steps {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 0 10px !important;
+    }
+    .timeline-step {
+        width: 100% !important;
+        flex-direction: row !important;
+        text-align: left !important;
+        position: relative !important;
+        padding-left: 40px !important; 
+        margin-bottom: 20px !important;
+    }
+    .timeline-line {
+        display: none !important;
+    }
+    
+    /* Vertical connecting line */
+    .timeline-step:not(:last-child)::before {
+        content: '' !important;
+        position: absolute !important;
+        left: 17px !important;
+        top: 30px !important; 
+        bottom: -20px !important; 
+        width: 3px !important;
+        background-color: var(--border-color) !important;
+        z-index: 5 !important;
+    }
+    
+    /* Style the mobile dot/icon */
+    .timeline-icon {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        margin-bottom: 0 !important;
+        z-index: 10 !important;
+        width: 15px !important;
+        height: 15px !important;
+        background-color: var(--border-color) !important;
+        border: none !important;
+        font-size: 0 !important;
+        transform: translate(7px, 5px) !important;
+    }
+
+    /* Style for the 'done' step (Green checkmark) */
+    .timeline-step.done .timeline-icon {
+        border: none !important;
+        background-color: white !important;
+        box-shadow: 0 0 0 3px #28a745 !important;
+        transform: translate(7px, 5px) !important;
+    }
+    .timeline-step.done .timeline-icon::after {
+        content: '✔' !important;
+        font-size: 1rem !important;
+        color: #28a745 !important;
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        line-height: 1 !important;
+    }
+
+    /* FIX: Ensure blue color for step labels is preserved */
+    .step-label {
+        color: var(--mobile-text-blue) !important;
+        font-size: 1rem !important;
+        font-weight: 500 !important;
+        line-height: 1.1 !important;
+    }
+    .timeline-section h3 {
+        color: var(--mobile-text-blue) !important; 
+    }
+    
+    /* 5. About Company Section */
+    .about-section {
+        padding: 15px !important;
+    }
+    /* FIX: Ensure blue color for body text is maintained */
+    .about-content p {
+        color: var(--mobile-text-blue) !important;
+    }
+}

@@ -1,0 +1,25 @@
+body {
+  font-family: 'Sora', sans-serif;
+}
+/* src/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap');
+
+:root {
+  --primary-font: 'Sora', sans-serif;
+  --header-bg: #f4f4f4;
+  --border-color: #ddd;
+  --text-color: #333;
+}
+
+body {
+  margin: 0;
+  font-family: var(--primary-font); /* Requirement: Font family - Sora */
+  color: var(--text-color);
+  background-color: #fff;
+}
+
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
